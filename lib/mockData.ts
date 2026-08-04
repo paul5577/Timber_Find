@@ -1,10 +1,57 @@
 import { State, City, Supplier } from './types';
 
 export const MOCK_STATES: State[] = [
+  { id: 'st-al', name: 'Alabama', code: 'AL', slug: 'alabama' },
+  { id: 'st-ak', name: 'Alaska', code: 'AK', slug: 'alaska' },
+  { id: 'st-az', name: 'Arizona', code: 'AZ', slug: 'arizona' },
+  { id: 'st-ar', name: 'Arkansas', code: 'AR', slug: 'arkansas' },
   { id: 'st-ca', name: 'California', code: 'CA', slug: 'california' },
-  { id: 'st-or', name: 'Oregon', code: 'OR', slug: 'oregon' },
-  { id: 'st-wa', name: 'Washington', code: 'WA', slug: 'washington' },
   { id: 'st-co', name: 'Colorado', code: 'CO', slug: 'colorado' },
+  { id: 'st-ct', name: 'Connecticut', code: 'CT', slug: 'connecticut' },
+  { id: 'st-de', name: 'Delaware', code: 'DE', slug: 'delaware' },
+  { id: 'st-dc', name: 'District of Columbia', code: 'DC', slug: 'district-of-columbia' },
+  { id: 'st-fl', name: 'Florida', code: 'FL', slug: 'florida' },
+  { id: 'st-ga', name: 'Georgia', code: 'GA', slug: 'georgia' },
+  { id: 'st-hi', name: 'Hawaii', code: 'HI', slug: 'hawaii' },
+  { id: 'st-id', name: 'Idaho', code: 'ID', slug: 'idaho' },
+  { id: 'st-il', name: 'Illinois', code: 'IL', slug: 'illinois' },
+  { id: 'st-in', name: 'Indiana', code: 'IN', slug: 'indiana' },
+  { id: 'st-ia', name: 'Iowa', code: 'IA', slug: 'iowa' },
+  { id: 'st-ks', name: 'Kansas', code: 'KS', slug: 'kansas' },
+  { id: 'st-ky', name: 'Kentucky', code: 'KY', slug: 'kentucky' },
+  { id: 'st-la', name: 'Louisiana', code: 'LA', slug: 'louisiana' },
+  { id: 'st-me', name: 'Maine', code: 'ME', slug: 'maine' },
+  { id: 'st-md', name: 'Maryland', code: 'MD', slug: 'maryland' },
+  { id: 'st-ma', name: 'Massachusetts', code: 'MA', slug: 'massachusetts' },
+  { id: 'st-mi', name: 'Michigan', code: 'MI', slug: 'michigan' },
+  { id: 'st-mn', name: 'Minnesota', code: 'MN', slug: 'minnesota' },
+  { id: 'st-ms', name: 'Mississippi', code: 'MS', slug: 'mississippi' },
+  { id: 'st-mo', name: 'Missouri', code: 'MO', slug: 'missouri' },
+  { id: 'st-mt', name: 'Montana', code: 'MT', slug: 'montana' },
+  { id: 'st-ne', name: 'Nebraska', code: 'NE', slug: 'nebraska' },
+  { id: 'st-nv', name: 'Nevada', code: 'NV', slug: 'nevada' },
+  { id: 'st-nh', name: 'New Hampshire', code: 'NH', slug: 'new-hampshire' },
+  { id: 'st-nj', name: 'New Jersey', code: 'NJ', slug: 'new-jersey' },
+  { id: 'st-nm', name: 'New Mexico', code: 'NM', slug: 'new-mexico' },
+  { id: 'st-ny', name: 'New York', code: 'NY', slug: 'new-york' },
+  { id: 'st-nc', name: 'North Carolina', code: 'NC', slug: 'north-carolina' },
+  { id: 'st-nd', name: 'North Dakota', code: 'ND', slug: 'north-dakota' },
+  { id: 'st-oh', name: 'Ohio', code: 'OH', slug: 'ohio' },
+  { id: 'st-ok', name: 'Oklahoma', code: 'OK', slug: 'oklahoma' },
+  { id: 'st-or', name: 'Oregon', code: 'OR', slug: 'oregon' },
+  { id: 'st-pa', name: 'Pennsylvania', code: 'PA', slug: 'pennsylvania' },
+  { id: 'st-ri', name: 'Rhode Island', code: 'RI', slug: 'rhode-island' },
+  { id: 'st-sc', name: 'South Carolina', code: 'SC', slug: 'south-carolina' },
+  { id: 'st-sd', name: 'South Dakota', code: 'SD', slug: 'south-dakota' },
+  { id: 'st-tn', name: 'Tennessee', code: 'TN', slug: 'tennessee' },
+  { id: 'st-tx', name: 'Texas', code: 'TX', slug: 'texas' },
+  { id: 'st-ut', name: 'Utah', code: 'UT', slug: 'utah' },
+  { id: 'st-vt', name: 'Vermont', code: 'VT', slug: 'vermont' },
+  { id: 'st-va', name: 'Virginia', code: 'VA', slug: 'virginia' },
+  { id: 'st-wa', name: 'Washington', code: 'WA', slug: 'washington' },
+  { id: 'st-wv', name: 'West Virginia', code: 'WV', slug: 'west-virginia' },
+  { id: 'st-wi', name: 'Wisconsin', code: 'WI', slug: 'wisconsin' },
+  { id: 'st-wy', name: 'Wyoming', code: 'WY', slug: 'wyoming' },
 ];
 
 export const MOCK_CITIES: City[] = [
@@ -24,6 +71,20 @@ export const MOCK_CITIES: City[] = [
   // Colorado
   { id: 'ct-denver', state_id: 'st-co', name: 'Denver', slug: 'denver', latitude: 39.7392, longitude: -104.9903 },
   { id: 'ct-boulder', state_id: 'st-co', name: 'Boulder', slug: 'boulder', latitude: 40.0150, longitude: -105.2705 },
+
+  // Texas
+  { id: 'ct-austin', state_id: 'st-tx', name: 'Austin', slug: 'austin', latitude: 30.2672, longitude: -97.7431 },
+  { id: 'ct-dallas', state_id: 'st-tx', name: 'Dallas', slug: 'dallas', latitude: 32.7767, longitude: -96.7970 },
+
+  // New York
+  { id: 'ct-albany', state_id: 'st-ny', name: 'Albany', slug: 'albany', latitude: 42.6526, longitude: -73.7562 },
+  { id: 'ct-buffalo', state_id: 'st-ny', name: 'Buffalo', slug: 'buffalo', latitude: 42.8864, longitude: -78.8784 },
+
+  // Florida
+  { id: 'ct-orlando', state_id: 'st-fl', name: 'Orlando', slug: 'orlando', latitude: 28.5383, longitude: -81.3792 },
+
+  // Illinois
+  { id: 'ct-chicago', state_id: 'st-il', name: 'Chicago', slug: 'chicago', latitude: 41.8781, longitude: -87.6298 },
 ];
 
 export const MOCK_SUPPLIERS: Supplier[] = [
@@ -195,5 +256,27 @@ export const MOCK_SUPPLIERS: Supplier[] = [
     price_indicator: '$$',
     raw_source_reviews: 4.7,
     review_count: 62,
+  },
+
+  // Austin, TX suppliers
+  {
+    id: 'sup-9',
+    city_id: 'ct-austin',
+    name: 'Lone Star Seasoned Oak & Post Oak',
+    address: '8900 E Riverside Dr, Austin, TX 78744',
+    phone: '(512) 555-0192',
+    latitude: 30.2210,
+    longitude: -97.6890,
+    wood_type_oak: true,
+    wood_type_pine: false,
+    is_seasoned: true,
+    sell_bundles: true,
+    sell_cords: true,
+    offers_delivery: true,
+    offers_pickup: true,
+    is_open_weekends: true,
+    price_indicator: '$$',
+    raw_source_reviews: 4.9,
+    review_count: 104,
   }
 ];
