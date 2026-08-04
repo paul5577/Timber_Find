@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import Link from 'next/link';
-import { Flame, MapPin, Search } from 'lucide-react';
+import { Flame, MapPin } from 'lucide-react';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://timberfind.com'),
+  metadataBase: new URL('https://timberfind.vercel.app'),
   title: {
     default: 'TimberFind | Location-Based Seasoned Firewood Directory',
     template: '%s | TimberFind',
@@ -19,11 +19,55 @@ export const metadata: Metadata = {
     'cord of wood',
     'campfire wood bundles',
     'oak firewood',
+    'local firewood suppliers',
+    'firewood delivery near me',
   ],
   authors: [{ name: 'TimberFind Team' }],
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: 'https://timberfind.vercel.app',
+    title: 'TimberFind | Location-Based Seasoned Firewood Directory',
+    description:
+      'Find dry, seasoned firewood suppliers near you. Compare oak vs pine, bulk cords, campfire bundles, weekend hours, and driveway delivery options.',
+    siteName: 'TimberFind',
+    images: [
+      {
+        url: '/images/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'TimberFind - Location-Based Seasoned Firewood Directory',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'TimberFind | Location-Based Seasoned Firewood Directory',
+    description:
+      'Find dry, seasoned firewood suppliers near you. Detailed local insights including oak vs pine, bulk cords, campfire bundles, weekend hours, and home delivery.',
+    images: ['/images/og-image.png'],
+  },
+  icons: {
+    icon: '/images/favicon.png',
+    shortcut: '/favicon.ico',
+    apple: '/images/favicon.png',
+  },
+  other: {
+    'geo.region': 'US',
+    'geo.placename': 'United States',
+    'geo.position': '37.0902;-95.7129',
+    ICBM: '37.0902, -95.7129',
   },
 };
 
@@ -42,6 +86,8 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <head>
+        <link rel="icon" href="/images/favicon.png" type="image/png" />
+        <link rel="apple-touch-icon" href="/images/favicon.png" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -49,12 +95,20 @@ export default function RootLayout({
               '@context': 'https://schema.org',
               '@type': 'WebSite',
               name: 'TimberFind',
-              url: 'https://timberfind.com',
+              url: 'https://timberfind.vercel.app',
               description:
                 'Location-Based Firewood Directory to find dry seasoned wood, bulk cords, and local delivery.',
+              image: 'https://timberfind.vercel.app/images/og-image.png',
+              spatialCoverage: {
+                '@type': 'Place',
+                geo: {
+                  '@type': 'GeoShape',
+                  box: '24.396308 -124.848974 49.384358 -66.885444',
+                },
+              },
               potentialAction: {
                 '@type': 'SearchAction',
-                target: 'https://timberfind.com/firewood/{search_term_string}',
+                target: 'https://timberfind.vercel.app/firewood/{search_term_string}',
                 'query-input': 'required name=search_term_string',
               },
             }),
