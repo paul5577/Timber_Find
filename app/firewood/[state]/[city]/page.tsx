@@ -31,6 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const title = `Best Dry Firewood & Delivery in ${cityName}, ${stateName} | TimberFind`;
   const description = `Looking for premium firewood in ${cityName}, ${stateName}? Find seasoned oak, campfire bundles, or bulk cords with local pricing, delivery options, and weekend hours.`;
+  const ogImageUrl = 'https://timberfind.vercel.app/images/og-image.png';
 
   return {
     title,
@@ -50,9 +51,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: 'en_US',
       images: [
         {
-          url: '/images/og-image.png',
+          url: ogImageUrl,
+          secureUrl: ogImageUrl,
           width: 1200,
           height: 630,
+          type: 'image/png',
           alt: `Dry Firewood Suppliers in ${cityName}, ${stateName}`,
         },
       ],
@@ -61,7 +64,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: 'summary_large_image',
       title,
       description,
-      images: ['/images/og-image.png'],
+      images: [ogImageUrl],
     },
     other: {
       'geo.region': `US-${stateData ? stateData.code : 'US'}`,
