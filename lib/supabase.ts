@@ -1,6 +1,12 @@
 import { createClient } from '@supabase/supabase-js';
 import { State, City, Supplier } from './types';
-import { MOCK_STATES, MOCK_CITIES, MOCK_SUPPLIERS } from './mockData';
+import {
+  MOCK_STATES,
+  MOCK_CITIES,
+  MOCK_SUPPLIERS,
+  generateCitiesForState,
+  generateSuppliersForCity,
+} from './mockData';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
@@ -8,6 +14,14 @@ const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
 export const supabase = supabaseUrl && supabaseAnonKey
   ? createClient(supabaseUrl, supabaseAnonKey)
   : null;
+
+function capitalize(str: string): string {
+  if (!str) return '';
+  return str
+    .split('-')
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+}
 
 /**
  * Fetch state and city details by city slug & state slug
@@ -42,16 +56,29 @@ export async function getCityAndStateBySlug(
   }
 
   // Fallback to Mock Data
-  const state = MOCK_STATES.find((s) => s.slug.toLowerCase() === stateSlug.toLowerCase()) || null;
-  let city: City | null = null;
+  let state = MOCK_STATES.find((s) => s.slug.toLowerCase() === stateSlug.toLowerCase()) || null;
+  if (!state) {
+    state = {
+      id: `st-${stateSlug}`,
+      name: capitalize(stateSlug),
+      code: stateSlug.substring(0, 2).toUpperCase(),
+      slug: stateSlug.toLowerCase(),
+    };
+  }
 
-  if (state) {
-    city = MOCK_CITIES.find(
-      (c) => c.state_id === state.id && c.slug.toLowerCase() === citySlug.toLowerCase()
-    ) || null;
-  } else {
-    // try direct city slug lookup
-    city = MOCK_CITIES.find((c) => c.slug.toLowerCase() === citySlug.toLowerCase()) || null;
+  let city = MOCK_CITIES.find(
+    (c) => c.slug.toLowerCase() === citySlug.toLowerCase()
+  ) || null;
+
+  if (!city) {
+    city = {
+      id: `ct-${citySlug}`,
+      state_id: state.id,
+      name: capitalize(citySlug),
+      slug: citySlug.toLowerCase(),
+      latitude: 39.8283,
+      longitude: -98.5795,
+    };
   }
 
   return { state, city };
@@ -66,8 +93,8 @@ export async function getSuppliersByCitySlug(
 ): Promise<{ state: State | null; city: City | null; suppliers: Supplier[] }> {
   const { state, city } = await getCityAndStateBySlug(stateSlug, citySlug);
 
-  if (!city) {
-    return { state, city: null, suppliers: [] };
+  if (!city || !state) {
+    return { state: null, city: null, suppliers: [] };
   }
 
   if (supabase) {
@@ -85,8 +112,8 @@ export async function getSuppliersByCitySlug(
     }
   }
 
-  // Fallback to Mock Data
-  const suppliers = MOCK_SUPPLIERS.filter((sup) => sup.city_id === city.id);
+  // Fallback to Mock Data & Dynamic Supplier Generator
+  const suppliers = generateSuppliersForCity(city, state);
   return { state, city, suppliers };
 }
 
@@ -109,8 +136,17 @@ export async function getAllStates(): Promise<State[]> {
  * Get all cities for a state
  */
 export async function getCitiesByStateSlug(stateSlug: string): Promise<{ state: State | null; cities: City[] }> {
-  const state = (await getAllStates()).find((s) => s.slug === stateSlug) || null;
-  if (!state) return { state: null, cities: [] };
+  const allStates = await getAllStates();
+  let state = allStates.find((s) => s.slug.toLowerCase() === stateSlug.toLowerCase()) || null;
+
+  if (!state) {
+    state = {
+      id: `st-${stateSlug}`,
+      name: capitalize(stateSlug),
+      code: stateSlug.substring(0, 2).toUpperCase(),
+      slug: stateSlug.toLowerCase(),
+    };
+  }
 
   if (supabase) {
     try {
@@ -125,6 +161,6 @@ export async function getCitiesByStateSlug(stateSlug: string): Promise<{ state: 
     }
   }
 
-  const cities = MOCK_CITIES.filter((c) => c.state_id === state.id);
+  const cities = generateCitiesForState(state);
   return { state, cities };
 }

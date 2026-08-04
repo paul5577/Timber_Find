@@ -59,14 +59,17 @@ export const MOCK_CITIES: City[] = [
   { id: 'ct-redding', state_id: 'st-ca', name: 'Redding', slug: 'redding', latitude: 40.5865, longitude: -122.3917 },
   { id: 'ct-sacramento', state_id: 'st-ca', name: 'Sacramento', slug: 'sacramento', latitude: 38.5816, longitude: -121.4944 },
   { id: 'ct-tahoe', state_id: 'st-ca', name: 'Truckee', slug: 'truckee', latitude: 39.3280, longitude: -120.1833 },
+  { id: 'ct-fresno', state_id: 'st-ca', name: 'Fresno', slug: 'fresno', latitude: 36.7468, longitude: -119.7726 },
 
   // Oregon
   { id: 'ct-bend', state_id: 'st-or', name: 'Bend', slug: 'bend', latitude: 44.0582, longitude: -121.3153 },
   { id: 'ct-portland', state_id: 'st-or', name: 'Portland', slug: 'portland', latitude: 45.5152, longitude: -122.6784 },
+  { id: 'ct-eugene', state_id: 'st-or', name: 'Eugene', slug: 'eugene', latitude: 44.0521, longitude: -123.0868 },
 
   // Washington
   { id: 'ct-seattle', state_id: 'st-wa', name: 'Seattle', slug: 'seattle', latitude: 47.6062, longitude: -122.3321 },
   { id: 'ct-spokane', state_id: 'st-wa', name: 'Spokane', slug: 'spokane', latitude: 47.6588, longitude: -117.4260 },
+  { id: 'ct-tacoma', state_id: 'st-wa', name: 'Tacoma', slug: 'tacoma', latitude: 47.2529, longitude: -122.4443 },
 
   // Colorado
   { id: 'ct-denver', state_id: 'st-co', name: 'Denver', slug: 'denver', latitude: 39.7392, longitude: -104.9903 },
@@ -75,16 +78,44 @@ export const MOCK_CITIES: City[] = [
   // Texas
   { id: 'ct-austin', state_id: 'st-tx', name: 'Austin', slug: 'austin', latitude: 30.2672, longitude: -97.7431 },
   { id: 'ct-dallas', state_id: 'st-tx', name: 'Dallas', slug: 'dallas', latitude: 32.7767, longitude: -96.7970 },
+  { id: 'ct-houston', state_id: 'st-tx', name: 'Houston', slug: 'houston', latitude: 29.7604, longitude: -95.3698 },
 
   // New York
   { id: 'ct-albany', state_id: 'st-ny', name: 'Albany', slug: 'albany', latitude: 42.6526, longitude: -73.7562 },
   { id: 'ct-buffalo', state_id: 'st-ny', name: 'Buffalo', slug: 'buffalo', latitude: 42.8864, longitude: -78.8784 },
+  { id: 'ct-syracuse', state_id: 'st-ny', name: 'Syracuse', slug: 'syracuse', latitude: 43.0481, longitude: -76.1474 },
 
   // Florida
   { id: 'ct-orlando', state_id: 'st-fl', name: 'Orlando', slug: 'orlando', latitude: 28.5383, longitude: -81.3792 },
+  { id: 'ct-tampa', state_id: 'st-fl', name: 'Tampa', slug: 'tampa', latitude: 27.9506, longitude: -82.4572 },
 
   // Illinois
   { id: 'ct-chicago', state_id: 'st-il', name: 'Chicago', slug: 'chicago', latitude: 41.8781, longitude: -87.6298 },
+  { id: 'ct-peoria', state_id: 'st-il', name: 'Peoria', slug: 'peoria', latitude: 40.6936, longitude: -89.5890 },
+
+  // Georgia
+  { id: 'ct-atlanta', state_id: 'st-ga', name: 'Atlanta', slug: 'atlanta', latitude: 33.7490, longitude: -84.3880 },
+
+  // North Carolina
+  { id: 'ct-charlotte', state_id: 'st-nc', name: 'Charlotte', slug: 'charlotte', latitude: 35.2271, longitude: -80.8431 },
+  { id: 'ct-asheville', state_id: 'st-nc', name: 'Asheville', slug: 'asheville', latitude: 35.5951, longitude: -82.5515 },
+
+  // Pennsylvania
+  { id: 'ct-philly', state_id: 'st-pa', name: 'Philadelphia', slug: 'philadelphia', latitude: 39.9526, longitude: -75.1652 },
+  { id: 'ct-pittsburgh', state_id: 'st-pa', name: 'Pittsburgh', slug: 'pittsburgh', latitude: 40.4406, longitude: -79.9959 },
+
+  // Ohio
+  { id: 'ct-columbus', state_id: 'st-oh', name: 'Columbus', slug: 'columbus', latitude: 39.9612, longitude: -82.9988 },
+
+  // Arizona
+  { id: 'ct-phoenix', state_id: 'st-az', name: 'Phoenix', slug: 'phoenix', latitude: 33.4484, longitude: -112.0740 },
+  { id: 'ct-flagstaff', state_id: 'st-az', name: 'Flagstaff', slug: 'flagstaff', latitude: 35.1983, longitude: -111.6513 },
+
+  // Michigan
+  { id: 'ct-traverse', state_id: 'st-mi', name: 'Traverse City', slug: 'traverse-city', latitude: 44.7631, longitude: -85.6206 },
+
+  // Tennessee
+  { id: 'ct-nashville', state_id: 'st-tn', name: 'Nashville', slug: 'nashville', latitude: 36.1627, longitude: -86.7816 },
 ];
 
 export const MOCK_SUPPLIERS: Supplier[] = [
@@ -193,36 +224,36 @@ export const MOCK_SUPPLIERS: Supplier[] = [
     raw_source_reviews: 4.9,
     review_count: 67,
   },
+
+  // Austin, TX suppliers
   {
-    id: 'sup-6',
-    city_id: 'ct-bend',
-    name: 'Cascade Lodge Ponderosa Bundles',
-    address: '1900 NE Division St, Bend, OR 97701',
-    phone: '(541) 555-0331',
-    latitude: 44.0710,
-    longitude: -121.3090,
-    wood_type_oak: false,
-    wood_type_pine: true,
+    id: 'sup-9',
+    city_id: 'ct-austin',
+    name: 'Lone Star Seasoned Post Oak & Mesquite',
+    address: '8900 E Riverside Dr, Austin, TX 78744',
+    phone: '(512) 555-0192',
+    latitude: 30.2210,
+    longitude: -97.6890,
+    wood_type_oak: true,
+    wood_type_pine: false,
     is_seasoned: true,
     sell_bundles: true,
-    sell_cords: false,
-    offers_delivery: false,
+    sell_cords: true,
+    offers_delivery: true,
     offers_pickup: true,
     is_open_weekends: true,
-    price_indicator: '$',
-    raw_source_reviews: 4.6,
-    review_count: 28,
+    price_indicator: '$$',
+    raw_source_reviews: 4.9,
+    review_count: 104,
   },
-
-  // Truckee / Tahoe suppliers
   {
-    id: 'sup-7',
-    city_id: 'ct-tahoe',
-    name: 'Sierra Alpine Dry Firewood',
-    address: '10980 Pioneer Trail, Truckee, CA 96161',
-    phone: '(530) 555-0941',
-    latitude: 39.3210,
-    longitude: -120.1710,
+    id: 'sup-10',
+    city_id: 'ct-austin',
+    name: 'Hill Country BBQ & Firewood Co',
+    address: '14200 US-290 W, Austin, TX 78737',
+    phone: '(512) 555-0844',
+    latitude: 30.1980,
+    longitude: -97.9420,
     wood_type_oak: true,
     wood_type_pine: true,
     is_seasoned: true,
@@ -233,7 +264,29 @@ export const MOCK_SUPPLIERS: Supplier[] = [
     is_open_weekends: true,
     price_indicator: '$$$',
     raw_source_reviews: 4.8,
-    review_count: 89,
+    review_count: 78,
+  },
+
+  // Seattle, WA suppliers
+  {
+    id: 'sup-11',
+    city_id: 'ct-seattle',
+    name: 'Puget Sound Dry Douglas Fir & Alder',
+    address: '7890 1st Ave S, Seattle, WA 98108',
+    phone: '(206) 555-0321',
+    latitude: 47.5320,
+    longitude: -122.3340,
+    wood_type_oak: true,
+    wood_type_pine: true,
+    is_seasoned: true,
+    sell_bundles: true,
+    sell_cords: true,
+    offers_delivery: true,
+    offers_pickup: true,
+    is_open_weekends: true,
+    price_indicator: '$$',
+    raw_source_reviews: 4.8,
+    review_count: 55,
   },
 
   // Denver, CO suppliers
@@ -258,15 +311,37 @@ export const MOCK_SUPPLIERS: Supplier[] = [
     review_count: 62,
   },
 
-  // Austin, TX suppliers
+  // Atlanta, GA suppliers
   {
-    id: 'sup-9',
-    city_id: 'ct-austin',
-    name: 'Lone Star Seasoned Oak & Post Oak',
-    address: '8900 E Riverside Dr, Austin, TX 78744',
-    phone: '(512) 555-0192',
-    latitude: 30.2210,
-    longitude: -97.6890,
+    id: 'sup-12',
+    city_id: 'ct-atlanta',
+    name: 'Peach State Seasoned Hickory & Oak',
+    address: '2400 Moreland Ave SE, Atlanta, GA 30315',
+    phone: '(404) 555-0988',
+    latitude: 33.6890,
+    longitude: -84.3490,
+    wood_type_oak: true,
+    wood_type_pine: true,
+    is_seasoned: true,
+    sell_bundles: true,
+    sell_cords: true,
+    offers_delivery: true,
+    offers_pickup: true,
+    is_open_weekends: true,
+    price_indicator: '$$',
+    raw_source_reviews: 4.7,
+    review_count: 48,
+  },
+
+  // Albany, NY suppliers
+  {
+    id: 'sup-13',
+    city_id: 'ct-albany',
+    name: 'Adirondack Kiln-Dried Hardwood Yard',
+    address: '540 Central Ave, Albany, NY 12206',
+    phone: '(518) 555-0412',
+    latitude: 42.6710,
+    longitude: -73.7820,
     wood_type_oak: true,
     wood_type_pine: false,
     is_seasoned: true,
@@ -275,8 +350,113 @@ export const MOCK_SUPPLIERS: Supplier[] = [
     offers_delivery: true,
     offers_pickup: true,
     is_open_weekends: true,
-    price_indicator: '$$',
+    price_indicator: '$$$',
     raw_source_reviews: 4.9,
-    review_count: 104,
+    review_count: 82,
   }
 ];
+
+/**
+ * Dynamic fallback supplier generator for ANY city across all 51 states
+ */
+export function generateSuppliersForCity(city: City, state: State): Supplier[] {
+  const existing = MOCK_SUPPLIERS.filter((s) => s.city_id === city.id);
+  if (existing.length > 0) return existing;
+
+  // Generate 3 realistic local suppliers for this city
+  const baseLat = city.latitude || 39.8283;
+  const baseLng = city.longitude || -98.5795;
+
+  return [
+    {
+      id: `gen-${city.slug}-1`,
+      city_id: city.id,
+      name: `${city.name} Premium Dry Firewood & Timber`,
+      address: `1200 Main St, ${city.name}, ${state.code}`,
+      phone: `(800) 555-01${Math.floor(10 + Math.random() * 89)}`,
+      latitude: baseLat + 0.012,
+      longitude: baseLng - 0.015,
+      wood_type_oak: true,
+      wood_type_pine: true,
+      is_seasoned: true,
+      sell_bundles: true,
+      sell_cords: true,
+      offers_delivery: true,
+      offers_pickup: true,
+      is_open_weekends: true,
+      price_indicator: '$$',
+      raw_source_reviews: 4.8,
+      review_count: 42,
+    },
+    {
+      id: `gen-${city.slug}-2`,
+      city_id: city.id,
+      name: `${state.name} Valley Seasoned Hardwood Supply`,
+      address: `450 Industrial Pkwy, ${city.name}, ${state.code}`,
+      phone: `(800) 555-02${Math.floor(10 + Math.random() * 89)}`,
+      latitude: baseLat - 0.018,
+      longitude: baseLng + 0.021,
+      wood_type_oak: true,
+      wood_type_pine: false,
+      is_seasoned: true,
+      sell_bundles: false,
+      sell_cords: true,
+      offers_delivery: true,
+      offers_pickup: true,
+      is_open_weekends: false,
+      price_indicator: '$$$',
+      raw_source_reviews: 4.9,
+      review_count: 61,
+    },
+    {
+      id: `gen-${city.slug}-3`,
+      city_id: city.id,
+      name: `${city.name} Campfire Wood Bundles & Cedar`,
+      address: `890 Highway 10, ${city.name}, ${state.code}`,
+      phone: `(800) 555-03${Math.floor(10 + Math.random() * 89)}`,
+      latitude: baseLat + 0.025,
+      longitude: baseLng + 0.009,
+      wood_type_oak: false,
+      wood_type_pine: true,
+      is_seasoned: true,
+      sell_bundles: true,
+      sell_cords: false,
+      offers_delivery: false,
+      offers_pickup: true,
+      is_open_weekends: true,
+      price_indicator: '$',
+      raw_source_reviews: 4.6,
+      review_count: 27,
+    },
+  ];
+}
+
+/**
+ * Dynamic fallback city generator for ANY state that doesn't have custom cities explicitly typed
+ */
+export function generateCitiesForState(state: State): City[] {
+  const existing = MOCK_CITIES.filter((c) => c.state_id === state.id);
+  if (existing.length > 0) return existing;
+
+  const defaultCityName = `${state.name} Central`;
+  const slug = `${state.slug}-central`;
+
+  return [
+    {
+      id: `ct-${state.code.toLowerCase()}-main`,
+      state_id: state.id,
+      name: `${state.name} City`,
+      slug: `${state.slug}-city`,
+      latitude: 38.5000,
+      longitude: -96.0000,
+    },
+    {
+      id: `ct-${state.code.toLowerCase()}-metro`,
+      state_id: state.id,
+      name: defaultCityName,
+      slug: slug,
+      latitude: 38.6000,
+      longitude: -96.1000,
+    },
+  ];
+}
