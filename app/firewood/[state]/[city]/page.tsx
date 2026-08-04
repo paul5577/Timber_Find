@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const title = `Best Dry Firewood & Delivery in ${cityName}, ${stateName} | TimberFind`;
   const description = `Looking for premium firewood in ${cityName}, ${stateName}? Find seasoned oak, campfire bundles, or bulk cords with local pricing, delivery options, and weekend hours.`;
-  const ogImageUrl = 'https://timberfind.vercel.app/images/og-image.png';
+  const ogImageUrl = 'https://timber-find.vercel.app/images/og-image.png';
 
   return {
     title,

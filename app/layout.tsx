@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Flame, MapPin } from 'lucide-react';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://timberfind.vercel.app'),
+  metadataBase: new URL('https://timber-find.vercel.app'),
   title: {
     default: 'TimberFind | Location-Based Seasoned Firewood Directory',
     template: '%s | TimberFind',
@@ -37,16 +37,18 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://timberfind.vercel.app',
+    url: 'https://timber-find.vercel.app',
     title: 'TimberFind | Location-Based Seasoned Firewood Directory',
     description:
       'Find dry, seasoned firewood suppliers near you. Compare oak vs pine, bulk cords, campfire bundles, weekend hours, and driveway delivery options.',
     siteName: 'TimberFind',
     images: [
       {
-        url: '/images/og-image.png',
+        url: 'https://timber-find.vercel.app/images/og-image.png',
+        secureUrl: 'https://timber-find.vercel.app/images/og-image.png',
         width: 1200,
         height: 630,
+        type: 'image/png',
         alt: 'TimberFind - Location-Based Seasoned Firewood Directory',
       },
     ],
@@ -56,12 +58,15 @@ export const metadata: Metadata = {
     title: 'TimberFind | Location-Based Seasoned Firewood Directory',
     description:
       'Find dry, seasoned firewood suppliers near you. Detailed local insights including oak vs pine, bulk cords, campfire bundles, weekend hours, and home delivery.',
-    images: ['/images/og-image.png'],
+    images: ['https://timber-find.vercel.app/images/og-image.png'],
   },
   icons: {
-    icon: '/images/favicon.png',
-    shortcut: '/favicon.ico',
-    apple: '/images/favicon.png',
+    icon: [
+      { url: 'https://timber-find.vercel.app/images/favicon.png', type: 'image/png' },
+      { url: 'https://timber-find.vercel.app/favicon.ico' },
+    ],
+    shortcut: 'https://timber-find.vercel.app/favicon.ico',
+    apple: 'https://timber-find.vercel.app/images/favicon.png',
   },
   other: {
     'geo.region': 'US',
@@ -86,8 +91,19 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <head>
-        <link rel="icon" href="/images/favicon.png" type="image/png" />
-        <link rel="apple-touch-icon" href="/images/favicon.png" />
+        <link rel="icon" href="https://timber-find.vercel.app/images/favicon.png" type="image/png" />
+        <link rel="apple-touch-icon" href="https://timber-find.vercel.app/images/favicon.png" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="TimberFind" />
+        <meta property="og:title" content="TimberFind | Location-Based Seasoned Firewood Directory" />
+        <meta property="og:description" content="Find dry, seasoned firewood suppliers near you. Compare oak vs pine, bulk cords, campfire bundles, weekend hours, and driveway delivery options." />
+        <meta property="og:image" content="https://timber-find.vercel.app/images/og-image.png" />
+        <meta property="og:image:secure_url" content="https://timber-find.vercel.app/images/og-image.png" />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content="https://timber-find.vercel.app/images/og-image.png" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -95,10 +111,10 @@ export default function RootLayout({
               '@context': 'https://schema.org',
               '@type': 'WebSite',
               name: 'TimberFind',
-              url: 'https://timberfind.vercel.app',
+              url: 'https://timber-find.vercel.app',
               description:
                 'Location-Based Firewood Directory to find dry seasoned wood, bulk cords, and local delivery.',
-              image: 'https://timberfind.vercel.app/images/og-image.png',
+              image: 'https://timber-find.vercel.app/images/og-image.png',
               spatialCoverage: {
                 '@type': 'Place',
                 geo: {
@@ -108,7 +124,7 @@ export default function RootLayout({
               },
               potentialAction: {
                 '@type': 'SearchAction',
-                target: 'https://timberfind.vercel.app/firewood/{search_term_string}',
+                target: 'https://timber-find.vercel.app/firewood/{search_term_string}',
                 'query-input': 'required name=search_term_string',
               },
             }),
